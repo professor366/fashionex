@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: fashionex
+    env: docker
+    plan: starter
+    healthCheckPath: /api/ai/status
+    envVars:
+      - key: AUTH_SECRET
+        generateValue: true
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: FASHIONEX_DATA_DIR
+        value: /app/data
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false
+    disk:
+      name: fashionex-data
+      mountPath: /app/data
+      sizeGB: 5

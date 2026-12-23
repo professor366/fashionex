@@ -1,0 +1,17 @@
+services:
+  fashionex:
+    build: .
+    container_name: fashionex
+    ports:
+      - "3000:3000"
+    env_file:
+      - .env.local
+    environment:
+      - FASHIONEX_DATA_DIR=/app/data
+      - COOKIE_SECURE=false
+    volumes:
+      - fashionex_data:/app/data
+    restart: unless-stopped
+
+volumes:
+  fashionex_data:
